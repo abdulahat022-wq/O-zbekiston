@@ -13,7 +13,6 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Canvas Confetti for Exam Celebration -->
-     <link rel="stylesheet" href="./style.css">
     
 
     <script>
@@ -280,6 +279,7 @@ html:not(.dark) body.girih-pattern-dark{background-color:#f6f1e6!important;backg
 @media (prefers-reduced-motion:reduce){#intro{animation-delay:.5s}#intro *{animation:none!important}}
 svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-width:2.5px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 </style>
+<style>#region-modal-body p,#regions-grid p{white-space:pre-line}</style>
 </head>
 <body class="girih-pattern-dark text-slate-100 dark:text-slate-100 selection:bg-amber-400 selection:text-slate-950 antialiased overflow-x-hidden">
     <div id="intro" onclick="this.remove()"><div class="ring"></div><h1>O‘zbekiston</h1><p>Xush kelibsiz</p></div>
@@ -2041,7 +2041,7 @@ svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-widt
 })();
 </script>
 <script>
-const REGION_EXTRA = ["Sovutilgan Orol tubida saksovulzorlar barpo etilmoqda. Savitskiy muzeyi shu yerda.", "Bobur tug‘ilgan yurt. Asakada avtomobil zavodi bor.", "Ipak yo‘lining qadimiy shahri. Zardo‘zlik va qorako‘l bilan mashhur.", "Zomin tog‘lari va archazorlari dam olish maskani hisoblanadi.", "Shahrisabz — Amir Temur yurti. Gaz sanoati rivojlangan.", "Oltin va uran qazib olinadi. Sarmishsoyda qoyatosh suratlari bor.", "«Gullar shahri» nomi bilan tanilgan, Chust pichoqlari mashhur.", "Registon, Go‘ri Amir va Ulug‘bek rasadxonasi joylashgan.", "Termizda qadimgi budda yodgorliklari topilgan. Eng janubiy viloyat.", "Sirdaryo bo‘yidagi dehqonchilik hududi, qovunlari mashhur.", "Chimyon va Chorvoq — tog‘ dam olish maskanlari.", "Rishton kulolchiligi va Marg‘ilon atlasi bilan mashhur.", "Xivadagi Ichan Qal’a va Xorazm lazgisi bilan tanilgan.", "Poytaxt. Metrosi, Chorsu bozori va Hazrati Imom majmuasi bor."];
+const REGION_EXTRA = ["Sovutilgan Orol tubida saksovulzorlar barpo etilmoqda. Savitskiy muzeyi shu yerda.\nShaharlari: Nukus, Xo'jayli, Qo'ng'irot, Beruniy, To'rtko'l, Chimboy, Mo'ynoq", "Bobur tug‘ilgan yurt. Asakada avtomobil zavodi bor.\nShaharlari: Andijon, Asaka, Xonobod, Shahrixon", "Ipak yo‘lining qadimiy shahri. Zardo‘zlik va qorako‘l bilan mashhur.\nShaharlari: Buxoro, Kogon, G'ijduvon, Qorako'l", "Zomin tog‘lari va archazorlari dam olish maskani hisoblanadi.\nShaharlari: Jizzax, G'allaorol, Do'stlik, Paxtakor", "Shahrisabz — Amir Temur yurti. Gaz sanoati rivojlangan.\nShaharlari: Qarshi, Shahrisabz, Kitob, Koson, G'uzor", "Oltin va uran qazib olinadi. Sarmishsoyda qoyatosh suratlari bor.\nShaharlari: Navoiy, Zarafshon, Uchquduq, Nurota", "«Gullar shahri» nomi bilan tanilgan, Chust pichoqlari mashhur.\nShaharlari: Namangan, Chust, Pop, Kosonsoy, Uchqo'rg'on", "Registon, Go‘ri Amir va Ulug‘bek rasadxonasi joylashgan.\nShaharlari: Samarqand, Kattaqo'rg'on, Urgut, Bulung'ur", "Termizda qadimgi budda yodgorliklari topilgan. Eng janubiy viloyat.\nShaharlari: Termiz, Denov, Boysun, Sherobod", "Sirdaryo bo‘yidagi dehqonchilik hududi, qovunlari mashhur.\nShaharlari: Guliston, Yangiyer, Shirin, Sirdaryo", "Chimyon va Chorvoq — tog‘ dam olish maskanlari.\nShaharlari: Nurafshon, Angren, Chirchiq, Olmaliq, Bekobod, Yangiyo'l", "Rishton kulolchiligi va Marg‘ilon atlasi bilan mashhur.\nShaharlari: Farg'ona, Qo'qon, Marg'ilon, Quvasoy", "Xivadagi Ichan Qal’a va Xorazm lazgisi bilan tanilgan.\nShaharlari: Urganch, Xiva, Pitnak", "Poytaxt. Metrosi, Chorsu bozori va Hazrati Imom majmuasi bor."];
 window.addEventListener('load', () => {
   const show = i => {
     openRegionModal(i);
@@ -2075,6 +2075,35 @@ window.addEventListener('load', () => {
     t.textContent = i === 13 ? 'Toshkent sh.' : REGIONS[i].name.replace(/ (viloyati|Respublikasi|shahri)$/, '');
     el.parentNode.append(t);
   });
+});
+</script>
+<script>
+/* Hudud oynasida shaharlar rasmlari (o'zbekcha Vikipediyadan) */
+window.addEventListener('load', () => {
+  const open = window.openRegionModal;
+  window.openRegionModal = i => {
+    open(i);
+    const body = document.getElementById('region-modal-body');
+    body.parentElement.style.cssText = 'max-height:90vh;overflow:auto';
+    const list = (REGION_EXTRA[i].split('Shaharlari: ')[1] || REGIONS[i].center).split(', ');
+    const grid = document.createElement('div');
+    grid.className = 'grid grid-cols-2 gap-3';
+    setTimeout(() => body.append(grid));
+    list.forEach(async name => {
+      const box = document.createElement('figure');
+      grid.append(box);
+      try {
+        const titles = {"Nukus": "Nukus", "Xo'jayli": "Xo‘jayli", "Qo'ng'irot": "Kungrad", "Beruniy": "Beruniy", "To'rtko'l": "To‘rtko‘l", "Chimboy": "Chimbay", "Mo'ynoq": "Muynak", "Andijon": "Andijan", "Asaka": "Asaka, Uzbekistan", "Xonobod": "Xonobod", "Shahrixon": "Shahrixon", "Buxoro": "Bukhara", "Kogon": "Kogon", "G'ijduvon": "Gijduvan", "Qorako'l": "Qorakoʻl", "Jizzax": "Jizzakh", "G'allaorol": "Gallaorol", "Do'stlik": "Dustlik", "Paxtakor": "Pakhtakor", "Qarshi": "Qarshi", "Shahrisabz": "Shahrisabz", "Kitob": "Kitab, Uzbekistan", "Koson": "Koson", "G'uzor": "G‘uzor", "Navoiy": "Navoiy", "Zarafshon": "Zarafshan", "Uchquduq": "Uchkuduk", "Nurota": "Nurata", "Namangan": "Namangan", "Chust": "Chust", "Pop": "Pop, Uzbekistan", "Kosonsoy": "Kosonsoy", "Uchqo'rg'on": "Uchqo‘rg‘on", "Samarqand": "Samarkand", "Kattaqo'rg'on": "Kattakurgan", "Urgut": "Urgut", "Bulung'ur": "Bulungur", "Termiz": "Termez", "Denov": "Denov", "Boysun": "Boysun", "Sherobod": "Sherobod", "Guliston": "Guliston, Uzbekistan", "Yangiyer": "Yangiyer", "Shirin": "Shirin, Uzbekistan", "Sirdaryo": "Sirdaryo, Uzbekistan", "Nurafshon": "Nurafshon", "Angren": "Angren, Uzbekistan", "Chirchiq": "Chirchiq", "Olmaliq": "Olmaliq", "Bekobod": "Bekabad", "Yangiyo'l": "Yangiyul", "Farg'ona": "Fergana", "Qo'qon": "Kokand", "Marg'ilon": "Margilan", "Quvasoy": "Quvasoy", "Urganch": "Urgench", "Xiva": "Khiva", "Pitnak": "Pitnak", "Toshkent": "Tashkent"};
+        const get = async (lang, t) => (await fetch(`https://${lang}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`)).json();
+        let d = await get('en', titles[name] || name).catch(() => ({}));
+        if (!d.thumbnail) d = await get('uz', name.replace(/'/g, 'ʻ'));
+        if (!d.thumbnail) { box.textContent = name + ': rasm topilmadi'; box.className = 'text-xs opacity-60'; return; }
+        const img = Object.assign(new Image(), { src: d.thumbnail.source, alt: name, className: 'w-full h-28 object-cover rounded-xl' });
+        img.onerror = () => box.remove();
+        box.append(img, Object.assign(document.createElement('figcaption'), { textContent: name, className: 'text-xs mt-1' }));
+      } catch (e) { box.remove(); }
+    });
+  };
 });
 </script>
 </body>
