@@ -1,0 +1,234 @@
+ /* Seasonal & Theme CSS Variables */
+        :root {
+            --season-accent: #7dd3fc;
+            --season-accent-secondary: #38bdf8;
+            --season-glow: rgba(125, 211, 252, 0.25);
+        }
+
+        html[data-season="winter"] {
+            --season-accent: #7dd3fc;
+            --season-accent-secondary: #bae6fd;
+            --season-glow: rgba(125, 211, 252, 0.24);
+        }
+
+        html[data-season="spring"] {
+            --season-accent: #34d399;
+            --season-accent-secondary: #f472b6;
+            --season-glow: rgba(52, 211, 153, 0.24);
+        }
+
+        html[data-season="summer"] {
+            --season-accent: #facc15;
+            --season-accent-secondary: #22d3ee;
+            --season-glow: rgba(250, 204, 21, 0.24);
+        }
+
+        html[data-season="autumn"] {
+            --season-accent: #fb923c;
+            --season-accent-secondary: #f59e0b;
+            --season-glow: rgba(251, 146, 60, 0.24);
+        }
+
+        /* Subtle Samarkand Girih Geometric Background Pattern */
+        .girih-pattern-dark {
+            background-color: #061121;
+            background-image:
+                radial-gradient(circle at 18% 12%, var(--season-glow), transparent 42%),
+                radial-gradient(circle at 82% 24%, rgba(6, 182, 212, 0.12), transparent 40%),
+                radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.10), transparent 45%),
+                linear-gradient(30deg, rgba(234, 179, 8, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(234, 179, 8, 0.035) 87.5%, rgba(234, 179, 8, 0.035)),
+                linear-gradient(150deg, rgba(234, 179, 8, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(234, 179, 8, 0.035) 87.5%, rgba(234, 179, 8, 0.035)),
+                linear-gradient(30deg, rgba(234, 179, 8, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(234, 179, 8, 0.035) 87.5%, rgba(234, 179, 8, 0.035)),
+                linear-gradient(150deg, rgba(234, 179, 8, 0.035) 12%, transparent 12.5%, transparent 87%, rgba(234, 179, 8, 0.035) 87.5%, rgba(234, 179, 8, 0.035));
+            background-size: 100% 100%, 100% 100%, 100% 100%, 80px 140px, 80px 140px, 80px 140px, 80px 140px;
+            background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 40px 70px, 40px 70px;
+        }
+
+        html:not(.dark) .girih-pattern-dark {
+            background-color: #fbf8f1;
+            background-image:
+                radial-gradient(circle at 18% 12%, var(--season-glow), transparent 42%),
+                radial-gradient(circle at 82% 24%, rgba(14, 116, 144, 0.08), transparent 40%),
+                radial-gradient(circle at 50% 88%, rgba(5, 150, 105, 0.08), transparent 45%),
+                linear-gradient(30deg, rgba(180, 130, 20, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(180, 130, 20, 0.05) 87.5%, rgba(180, 130, 20, 0.05)),
+                linear-gradient(150deg, rgba(180, 130, 20, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(180, 130, 20, 0.05) 87.5%, rgba(180, 130, 20, 0.05)),
+                linear-gradient(30deg, rgba(180, 130, 20, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(180, 130, 20, 0.05) 87.5%, rgba(180, 130, 20, 0.05)),
+                linear-gradient(150deg, rgba(180, 130, 20, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(180, 130, 20, 0.05) 87.5%, rgba(180, 130, 20, 0.05));
+        }
+
+        /* Seasonal Particle Canvas Overlay */
+        #season-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Glassmorphic Luxury Card */
+        .luxury-card {
+            background: rgba(11, 29, 54, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        html:not(.dark) .luxury-card {
+            background: rgba(255, 255, 255, 0.84);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .luxury-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--season-accent);
+            box-shadow: 0 25px 55px -15px rgba(0, 0, 0, 0.65), 0 0 26px -6px var(--season-glow);
+        }
+
+        html:not(.dark) .luxury-card:hover {
+            box-shadow: 0 22px 45px -12px rgba(15, 23, 42, 0.14), 0 0 22px -6px var(--season-glow);
+        }
+
+        /* Gold Shimmer Text */
+        .gold-text {
+            background: linear-gradient(115deg, #fde047 0%, #eab308 35%, var(--season-accent) 70%, #eab308 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 7s linear infinite;
+        }
+
+        @keyframes shineText {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Equalizer Bars for TTS Dock */
+        .eq-bar {
+            width: 3.5px;
+            border-radius: 999px;
+            background: linear-gradient(to top, #06b6d4, #eab308);
+            animation: eqBounce 0.9s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; height: 18px; }
+        .eq-bar:nth-child(3) { animation-delay: 0.3s; height: 12px; }
+        .eq-bar:nth-child(4) { animation-delay: 0.45s; height: 20px; }
+        .eq-paused .eq-bar {
+            animation: none;
+            height: 5px !important;
+            opacity: 0.5;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+
+        /* FAQ Accordion Smooth Transition */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+        .faq-chevron {
+            transition: transform 0.3s ease;
+        }
+
+        /* Active Nav Pill */
+        .nav-link-active {
+            background: rgba(234, 179, 8, 0.16);
+            color: #facc15 !important;
+            border: 1px solid rgba(234, 179, 8, 0.35);
+        }
+        html:not(.dark) .nav-link-active {
+            background: rgba(217, 119, 6, 0.12);
+            color: #b45309 !important;
+            border: 1px solid rgba(217, 119, 6, 0.3);
+        }
+
+        /* Season Pill Active */
+        .season-btn.active {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(56, 189, 248, 0.22));
+            border-color: var(--season-accent);
+            color: #ffffff;
+            box-shadow: 0 0 18px -4px var(--season-glow);
+        }
+        html:not(.dark) .season-btn.active {
+            background: linear-gradient(135deg, rgba(234, 179, 8, 0.22), rgba(14, 165, 233, 0.18));
+            border-color: #d97706;
+            color: #0f172a;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(234, 179, 8, 0.6); }
+
+        /* Toast Notification */
+        #toast-box {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+        }
+    
+/* Yorug‘ rejim uchun o‘qiladigan ranglar */
+html:not(.dark) .text-white,html:not(.dark) .text-slate-100,html:not(.dark) .text-slate-200,html:not(.dark) .text-slate-300,html:not(.dark) .hover\:text-white:hover{color:#0f172a!important}
+html:not(.dark) .text-slate-400{color:#475569!important}
+html:not(.dark) .text-amber-200{color:#92400e!important}
+html:not(.dark) .text-amber-300{color:#92400e!important}
+html:not(.dark) .text-amber-400{color:#b45309!important}
+html:not(.dark) .text-cyan-200{color:#0e7490!important}
+html:not(.dark) .text-cyan-300{color:#0e7490!important}
+html:not(.dark) .text-emerald-200{color:#047857!important}
+html:not(.dark) .text-emerald-300{color:#047857!important}
+html:not(.dark) .text-sky-200{color:#0369a1!important}
+html:not(.dark) .text-sky-300{color:#0369a1!important}
+html:not(.dark) .text-rose-200{color:#be123c!important}
+html:not(.dark) [class*="bg-white/"]{background-color:rgba(15,23,42,.05)}
+html:not(.dark) [class*="border-white/"]{border-color:rgba(15,23,42,.14)}
+html:not(.dark) .bg-\[\#0099B5\] .text-white{color:#fff!important}
+html:not(.dark) .gold-text{background-image:linear-gradient(115deg,#b45309,#92400e,#b45309)}
+html:not(.dark) [class*="text-amber-1"],html:not(.dark) [class*="text-amber-2"],html:not(.dark) [class*="text-amber-3"],html:not(.dark) [class*="text-yellow-"]{color:#92400e!important}
+/* Jiddiy uslub */
+#season-canvas,[data-season].season-btn{display:none!important}
+div:has(>.season-btn){display:none!important}
+.luxury-card,.rounded-3xl{border-radius:12px!important}
+.rounded-2xl{border-radius:10px!important}
+header .rounded-full,main button,main a{border-radius:8px!important}
+.luxury-card:hover{transform:none!important}
+.gold-text{animation:none!important}
+.girih-pattern-dark{background-image:none!important}
+#season-hero-badge{display:none!important}
+html body.girih-pattern-dark{background-color:#071526!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23eab308' stroke-opacity='.13'%3E%3Cpath d='M25 25h40v40H25z'/%3E%3Cpath d='M45 17l28 28-28 28-28-28z'/%3E%3Cpath d='M45 0v17M45 73v17M0 45h17M73 45h17'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0b2340,#071526 55%,#050f1d)!important;background-size:90px 90px,100% 100%!important;background-position:0 0!important;background-repeat:repeat,no-repeat!important;background-attachment:fixed!important}
+html:not(.dark) body.girih-pattern-dark{background-color:#f6f1e6!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23eab308' stroke-opacity='.13'%3E%3Cpath d='M25 25h40v40H25z'/%3E%3Cpath d='M45 17l28 28-28 28-28-28z'/%3E%3Cpath d='M45 0v17M45 73v17M0 45h17M73 45h17'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#e8f1f4,#f6f1e6 60%)!important}
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;background:radial-gradient(circle,#0f3460,#040b16 70%);color:#fff;cursor:pointer;animation:introOut .8s ease 3s forwards}
+#intro .ring{width:96px;height:96px;border-radius:50%;border:3px solid rgba(250,204,21,.2);border-top-color:#facc15;animation:spin 1.4s linear infinite}
+#intro h1{font:700 clamp(28px,6vw,56px) 'Playfair Display',serif;color:#facc15;margin:0;animation:rise 1s ease both}
+#intro p{letter-spacing:4px;text-transform:uppercase;font-size:13px;margin:0;animation:rise 1s ease .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes introOut{to{opacity:0;transform:scale(1.08);visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#intro{animation-delay:.5s}#intro *{animation:none!important}}
+svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-width:2.5px;paint-order:stroke;text-anchor:middle;pointer-events:none}
