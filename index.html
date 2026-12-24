@@ -258,8 +258,8 @@ html:not(.dark) .bg-\[\#0099B5\] .text-white{color:#fff!important}
 html:not(.dark) .gold-text{background-image:linear-gradient(115deg,#b45309,#92400e,#b45309)}
 html:not(.dark) [class*="text-amber-1"],html:not(.dark) [class*="text-amber-2"],html:not(.dark) [class*="text-amber-3"],html:not(.dark) [class*="text-yellow-"]{color:#92400e!important}
 /* Jiddiy uslub */
-#season-canvas,[data-season].season-btn{display:none!important}
-div:has(>.season-btn){display:none!important}
+
+
 .luxury-card,.rounded-3xl{border-radius:12px!important}
 .rounded-2xl{border-radius:10px!important}
 header .rounded-full,main button,main a{border-radius:8px!important}
@@ -280,6 +280,15 @@ html:not(.dark) body.girih-pattern-dark{background-color:#f6f1e6!important;backg
 svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-width:2.5px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 </style>
 <style>#region-modal-body p,#regions-grid p{white-space:pre-line}</style>
+<style>
+html[data-s=winter] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(186,230,253,.18)}
+html[data-s=spring] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(244,114,182,.18)}
+html[data-s=summer] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(250,204,21,.18)}
+html[data-s=autumn] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(234,88,12,.2)}
+#tools{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:8px;align-items:center}
+#tools button{background:#facc15;color:#0f172a;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
+#google_translate_element select{padding:7px;border-radius:8px;color:#0f172a}
+</style>
 </head>
 <body class="girih-pattern-dark text-slate-100 dark:text-slate-100 selection:bg-amber-400 selection:text-slate-950 antialiased overflow-x-hidden">
     <div id="intro" onclick="this.remove()"><div class="ring"></div><h1>O‘zbekiston</h1><p>Xush kelibsiz</p></div>
@@ -690,6 +699,10 @@ svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-widt
         </section>
 
         <section id="faktlar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Qiziqarli faktlar</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Jahon merosi</h3><p class="text-sm leading-relaxed opacity-85">Xivadagi Ichan Qal’a 1990-yilda, Buxoro markazi 1993-yilda, Shahrisabz 2000-yilda, Samarqand 2001-yilda UNESCO ro‘yxatiga kiritilgan.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Ulug‘bek rasadxonasi</h3><p class="text-sm leading-relaxed opacity-85">Samarqandda 1420-yillarda qurilgan rasadxonada yulduzlarning mashhur jadvali tuzilgan.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Algoritm</h3><p class="text-sm leading-relaxed opacity-85">«Algoritm» so‘zi Al-Xorazmiy nomidan kelib chiqqan.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Tib qonunlari</h3><p class="text-sm leading-relaxed opacity-85">Ibn Sinoning bu asari Yevropada bir necha asr davomida tibbiyot darsligi bo‘lgan.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Amir Temur</h3><p class="text-sm leading-relaxed opacity-85">1336-yilda Shahrisabz yaqinida tug‘ilgan va poytaxtini Samarqandga joylashtirgan.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Toshkent metrosi</h3><p class="text-sm leading-relaxed opacity-85">1977-yilda ochilgan, Markaziy Osiyodagi birinchi metro.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Savitskiy muzeyi</h3><p class="text-sm leading-relaxed opacity-85">Nukusdagi muzey noyob avangard san’ati to‘plami bilan mashhur.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Orol dengizi</h3><p class="text-sm leading-relaxed opacity-85">1960-yillardan boshlab keskin qisqargan; hozir hududda saksovul ekilmoqda.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">BMT a’zoligi</h3><p class="text-sm leading-relaxed opacity-85">O‘zbekiston 1992-yil 2-martda Birlashgan Millatlar Tashkilotiga a’zo bo‘lgan.</p></div></div></section>
+
+        <section id="taomlar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Milliy taomlar</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Palov</h3><p class="text-sm opacity-85">O‘zbek osh madaniyati UNESCO nomoddiy meros ro‘yxatida.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Somsa</h3><p class="text-sm opacity-85">Tandirda pishiriladigan, go‘shtli yoki qovoqli pishiriq.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Lag‘mon</h3><p class="text-sm opacity-85">Qo‘lda cho‘zilgan xamir va sabzavotli qayla.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Manti</h3><p class="text-sm opacity-85">Bug‘da pishiriladigan taom.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Sumalak</h3><p class="text-sm opacity-85">Navro‘zda undirilgan bug‘doydan tayyorlanadi.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Non</h3><p class="text-sm opacity-85">Har bir viloyatning o‘z noni bor, Samarqand noni mashhur.</p></div></div></section>
+
+        <section id="bayramlar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Bayramlar</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Yangi yil</h3><p class="text-sm opacity-85">1-yanvar. Archa bezatiladi.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Navro‘z</h3><p class="text-sm opacity-85">21-mart. Bahor va yangilanish bayrami.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Xotira va qadrlash kuni</h3><p class="text-sm opacity-85">9-may.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Mustaqillik kuni</h3><p class="text-sm opacity-85">1-sentabr.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">O‘qituvchilar kuni</h3><p class="text-sm opacity-85">1-oktabr.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Konstitutsiya kuni</h3><p class="text-sm opacity-85">8-dekabr.</p></div></div></section>
 
         <!-- SECTION 7: 16 TA SAVOL-JAVOB (Interactive Accordion FAQ) -->
         <section id="savol-javob" class="scroll-mt-28 reveal space-y-6">
@@ -1216,7 +1229,7 @@ svg text.map-label{font:600 10px sans-serif;fill:#fff;stroke:#062033;stroke-widt
 
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
-            setSeason('winter', false);
+            setSeason(['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'][new Date().getMonth()], false);
             renderEraTabs();
             renderEraDetail(activeEraId);
             renderScholars();
@@ -2106,5 +2119,17 @@ window.addEventListener('load', () => {
   };
 });
 </script>
+<div id="tools"><div id="google_translate_element"></div><button type="button" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Tepaga">↑</button></div>
+<script>
+(function () {
+  const base = window.setSeason;
+  window.setSeason = (season, notify) => { base(season, notify); document.documentElement.dataset.s = season; };
+})();
+/* Tarjima: Google Translate (internet va GitHub Pages kerak bo'lishi mumkin) */
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({ pageLanguage: 'uz', includedLanguages: 'uz,ru,en,tr,tg,kk', autoDisplay: false }, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
