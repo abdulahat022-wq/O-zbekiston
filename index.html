@@ -289,6 +289,12 @@ html[data-s=autumn] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(234,
 #tools button{background:#facc15;color:#0f172a;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
 #google_translate_element select{padding:7px;border-radius:8px;color:#0f172a}
 </style>
+<style>
+header>div,header nav{backdrop-filter:blur(14px)}
+header .luxury-card,header>div:first-child{background-color:rgba(8,20,38,.97)!important}
+html:not(.dark) header .luxury-card,html:not(.dark) header>div:first-child{background-color:rgba(255,255,255,.97)!important}
+html.scrolled header div:has(>.season-btn){display:none!important}
+</style>
 </head>
 <body class="girih-pattern-dark text-slate-100 dark:text-slate-100 selection:bg-amber-400 selection:text-slate-950 antialiased overflow-x-hidden">
     <div id="intro" onclick="this.remove()"><div class="ring"></div><h1>O‘zbekiston</h1><p>Xush kelibsiz</p></div>
@@ -336,6 +342,7 @@ html[data-s=autumn] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(234,
                 <a href="#hududlar" class="nav-item px-3 py-1.5 rounded-full text-slate-300 hover:text-amber-300 transition">14 Hudud</a>
                 <a href="#madaniyat" class="nav-item px-3 py-1.5 rounded-full text-slate-300 hover:text-amber-300 transition">Madaniyat</a>
                 <a href="#tabiat" class="nav-item px-3 py-1.5 rounded-full text-slate-300 hover:text-amber-300 transition">Tabiat</a>
+<a href="#videolar" class="nav-item px-3 py-1.5 rounded-full text-slate-300 hover:text-amber-300 transition">Videolar</a>
                 <a href="#savol-javob" class="nav-item px-3 py-1.5 rounded-full text-slate-300 hover:text-amber-300 transition">Savol-Javob</a>
                 <a href="#imtihon" class="nav-item px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold hover:brightness-110 transition shadow-md shadow-amber-500/20 ml-1">
                     Imtihon
@@ -386,6 +393,7 @@ html[data-s=autumn] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(234,
             <a href="#hududlar" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">14 ta Hudud</a>
             <a href="#madaniyat" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">Madaniyat va Taomlar</a>
             <a href="#tabiat" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">Tabiat va Iqtisodiyot</a>
+<a href="#videolar" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">Videolar</a>
             <a href="#savol-javob" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl hover:bg-white/10">16 ta Savol-Javob</a>
             <a href="#imtihon" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-xl bg-amber-400/20 text-amber-300 border border-amber-400/30">20 Savollik Imtihon</a>
         </div>
@@ -703,6 +711,8 @@ html[data-s=autumn] body.girih-pattern-dark{box-shadow:inset 0 0 160px rgba(234,
         <section id="taomlar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Milliy taomlar</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Palov</h3><p class="text-sm opacity-85">O‘zbek osh madaniyati UNESCO nomoddiy meros ro‘yxatida.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Somsa</h3><p class="text-sm opacity-85">Tandirda pishiriladigan, go‘shtli yoki qovoqli pishiriq.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Lag‘mon</h3><p class="text-sm opacity-85">Qo‘lda cho‘zilgan xamir va sabzavotli qayla.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Manti</h3><p class="text-sm opacity-85">Bug‘da pishiriladigan taom.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Sumalak</h3><p class="text-sm opacity-85">Navro‘zda undirilgan bug‘doydan tayyorlanadi.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Non</h3><p class="text-sm opacity-85">Har bir viloyatning o‘z noni bor, Samarqand noni mashhur.</p></div></div></section>
 
         <section id="bayramlar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Bayramlar</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Yangi yil</h3><p class="text-sm opacity-85">1-yanvar. Archa bezatiladi.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Navro‘z</h3><p class="text-sm opacity-85">21-mart. Bahor va yangilanish bayrami.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Xotira va qadrlash kuni</h3><p class="text-sm opacity-85">9-may.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Mustaqillik kuni</h3><p class="text-sm opacity-85">1-sentabr.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">O‘qituvchilar kuni</h3><p class="text-sm opacity-85">1-oktabr.</p></div><div class="luxury-card rounded-3xl p-6 space-y-2"><h3 class="font-serif font-bold text-xl">Konstitutsiya kuni</h3><p class="text-sm opacity-85">8-dekabr.</p></div></div></section>
+
+        <section id="videolar" class="scroll-mt-28 space-y-6"><h2 class="font-serif font-bold text-3xl sm:text-4xl">Videolar</h2><p class="text-sm opacity-70">YouTube’dan, asosan ingliz tilida.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=60v8STcoAhk" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Xiva, Buxoro va Samarqand</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=0yokt_6N_AI" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Samarqand va Buxoro: Ipak yo‘li yuragi</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=6-gfYCDP8cM" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Samarqand, Buxoro, Xiva sayohati</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=dp4TEIROW9c" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">O‘zbekistonda hayot va madaniyat</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=uDuKOWxfU4Q" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Samarqanddan Buxoroga sayohat</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=KSBN2Ec3Dus" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Ipak yo‘lining qadimiy shaharlari</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=7-_AXOg2jTQ" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Ipak yo‘li bo‘ylab 12 kunlik sayohat</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=xcnYG_8hpIs" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Xiva, Buxoro, Samarqand va o‘zbek madaniyati</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=mecZ_T-kxpw" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Qadimiy obidalar va tabiat</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=ux0Utvk0m1s" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Toshkentda ulkan palov</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=0ke_ppUsAVE" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">O‘zbek palovi</span></a><a class="luxury-card rounded-2xl overflow-hidden block" href="https://www.youtube.com/watch?v=d_UROKizZS4" target="_blank" rel="noopener"><span class="relative block"><img alt="" class="w-full object-cover" style="aspect-ratio:16/9"><span style="position:absolute;inset:0;margin:auto;width:64px;height:44px;border-radius:12px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px">▶</span></span><span class="block p-3 text-sm font-semibold">Katta qozonda milliy palov</span></a></div></section>
 
         <!-- SECTION 7: 16 TA SAVOL-JAVOB (Interactive Accordion FAQ) -->
         <section id="savol-javob" class="scroll-mt-28 reveal space-y-6">
@@ -2131,5 +2141,119 @@ function googleTranslateElementInit() {
 }
 </script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<div id="ai" style="position:fixed;right:12px;bottom:12px;z-index:70;font-size:14px">
+  <div id="ai-box" hidden style="width:min(340px,92vw);background:#0b1b30;color:#fff;border:1px solid #facc15;border-radius:12px;padding:12px;margin-bottom:8px">
+    <b>Yordamchi</b>
+    <div id="ai-log" style="height:260px;overflow:auto;margin:8px 0;white-space:pre-wrap"></div>
+    <input id="ai-q" maxlength="300" placeholder="Savolingizni yozing va Enter bosing" style="width:100%;padding:9px;border-radius:8px;color:#0f172a">
+    <small style="opacity:.7">AI xato qilishi mumkin.</small>
+  </div>
+  <button type="button" id="ai-btn" style="float:right;background:#facc15;color:#0f172a;border-radius:8px;padding:10px 14px;font-weight:700">Yordamchi</button>
+</div>
+<script>
+(function () {
+  const AI_URL = 'BU_YERGA_WORKER_HAVOLASI';
+  const $ = id => document.getElementById(id);
+  const say = text => { const p = document.createElement('p'); p.textContent = text; p.style.marginBottom = '8px'; $('ai-log').append(p); $('ai-log').scrollTop = 1e6; return p; };
+  /* AI ulanmaganida javob sayt ma'lumotlaridan qidiriladi */
+  const words = t => t.toLowerCase().replace(/[‘’ʻʼ']/g, '').replace(/uzbek/g, 'ozbek').split(/[^a-zа-я0-9]+/).filter(w => w.length > 2 && !/^(ozbek|qanch|qaysi|qayer|nechta|nima|kim|haqid)/.test(w)).map(w => w.slice(0, 5));
+  const local = q => {
+    if (/vid|vod|youtube|yutub/i.test(q)) {
+      $('ai-box').hidden = true;
+      document.getElementById('videolar').scrollIntoView({ behavior: 'smooth' });
+      return 'Videolar bo‘limini ochdim.';
+    }
+    const data = [
+      ['yer maydoni hudud maydoni', 'O‘zbekiston maydoni taxminan 448,9 ming km².'],
+      ['poytaxt poytaxti shahar', 'O‘zbekiston poytaxti Toshkent shahri.'],
+      ['aholi soni odam', 'O‘zbekiston aholisi 37 milliondan ortiq.'],
+      ...FAQS.map(f => [f.q, f.a]),
+      ...REGIONS.map((r, i) => [r.name + ' ' + r.center, r.name + '. Markazi: ' + r.center + '. ' + r.description + ' ' + REGION_EXTRA[i]])
+    ];
+    const asked = [...new Set(words(q))];
+    const none = 'Bu savolga aniq javob topa olmadim. Qisqaroq yozing, masalan: "Samarqand", "Navro‘z", "Ibn Sino" yoki "yer maydoni".';
+    if (!asked.length) return none;
+    /* Faqat hudud yoki shahar nomi yozilsa, o'sha hududni ko'rsatamiz */
+    if (asked.length === 1) {
+      const i = REGIONS.findIndex(r => words(r.name + ' ' + r.center).includes(asked[0]));
+      if (i >= 0) return REGIONS[i].name + '. Markazi: ' + REGIONS[i].center + '. ' + REGIONS[i].description + ' ' + REGION_EXTRA[i];
+    }
+    document.querySelectorAll('#allomalar .luxury-card, #faktlar .luxury-card, #taomlar .luxury-card, #bayramlar .luxury-card').forEach(c => {
+      const h = c.querySelector('h3');
+      if (h) data.push([h.textContent, h.textContent + '. ' + [...c.querySelectorAll('p')].map(x => x.textContent.trim()).join(' ')]);
+    });
+    const keys = data.map(([k]) => words(k));
+    const weight = w => 1 / (1 + keys.filter(k => k.includes(w)).length);
+    const total = asked.reduce((n, w) => n + weight(w), 0);
+    let best = -1, top = 0;
+    keys.forEach((k, i) => {
+      const hit = asked.filter(w => k.includes(w)).reduce((n, w) => n + weight(w), 0);
+      const score = hit / total + hit / (10 * (k.length + 1));
+      if (hit / total >= 0.6 && score > top) { top = score; best = i; }
+    });
+    return best < 0 ? none : data[best][1];
+  };
+  $('ai-btn').onclick = () => { $('ai-box').hidden = !$('ai-box').hidden; };
+  $('ai-q').onkeydown = async e => {
+    const q = e.target.value.trim();
+    if (e.key !== 'Enter' || !q || e.target.disabled) return;
+    e.target.value = ''; e.target.disabled = true;
+    say('Siz: ' + q);
+    const p = say('AI o‘ylayapti...');
+    try {
+      if (!AI_URL.startsWith('https://')) {
+        p.textContent = 'Yordamchi: ' + local(q);
+        e.target.disabled = false; e.target.focus(); return;
+      }
+      const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q }) });
+      if (!r.ok) throw new Error('Serverga ulanib bo‘lmadi (' + r.status + ')');
+      p.textContent = 'AI: ' + (await r.json()).answer;
+    } catch (err) { p.textContent = err.message; }
+    e.target.disabled = false; e.target.focus();
+  };
+})();
+</script>
+<script>
+addEventListener('scroll', () => document.documentElement.classList.toggle('scrolled', scrollY > 120), { passive: true });
+</script>
+<script>
+/* Video saytning o'zida ochiladi (faqat internetdagi saytda) */
+document.querySelectorAll('#videolar a').forEach(a => a.addEventListener('click', e => {
+  if (!location.protocol.startsWith('http')) return;
+  e.preventDefault();
+  const id = new URL(a.href).searchParams.get('v');
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;color:#fff';
+  box.innerHTML = '<button type="button" style="background:#facc15;color:#0f172a;border-radius:8px;padding:8px 18px;font-weight:700">Yopish ✕</button>'
+    + '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1" style="width:min(960px,100%);aspect-ratio:16/9;border:0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'
+    + '<a href="' + a.href + '" target="_blank" rel="noopener" style="text-decoration:underline;font-size:14px">Video chiqmasa, YouTube’da ochish</a>';
+  const close = () => { box.remove(); removeEventListener('keydown', esc); };
+  const esc = ev => { if (ev.key === 'Escape') close(); };
+  box.querySelector('button').onclick = close;
+  box.onclick = ev => { if (ev.target === box) close(); };
+  addEventListener('keydown', esc);
+  document.body.append(box);
+}));
+</script>
+<script>
+/* Video muqovalari: faqat O'zbekiston manzaralari */
+(function () {
+  const pages = ['Registan','Samarkand','Bukhara','Itchan_Kala','Gur-e-Amir','Khiva','Po-i-Kalyan','Shah-i-Zinda','Chimgan','Tashkent','Ark_of_Bukhara','Bibi-Khanym_Mosque'];
+  document.querySelectorAll('#videolar a img').forEach(async (img, i) => {
+    const name = img.closest('a').textContent.replace('▶', '').trim();
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270"><rect width="480" height="270" fill="#0f3460"/><path d="M150 210v-70q0-60 90-95 90 35 90 95v70z" fill="none" stroke="#facc15" stroke-width="5"/><text x="240" y="245" fill="#fff" font-family="sans-serif" font-size="18" text-anchor="middle">' + name + '</text></svg>';
+    const cover = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    img.src = cover;
+    img.alt = name;
+    try {
+      const d = await (await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + pages[i])).json();
+      if (d.thumbnail) {
+        img.onerror = () => { img.onerror = null; img.src = cover; };
+        img.src = d.thumbnail.source;
+      }
+    } catch (e) { /* internet bo'lmasa chizilgan muqova qoladi */ }
+  });
+})();
+</script>
 </body>
 </html>
